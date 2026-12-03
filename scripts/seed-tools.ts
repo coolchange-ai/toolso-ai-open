@@ -8,7 +8,7 @@
  * 功能:
  * - 导入 10 个分类
  * - 导入 30 个标签
- * - 导入 50 个 AI 工具
+ * - 导入 51 个 AI 工具
  * - 建立工具-分类、工具-标签关联
  */
 
@@ -76,7 +76,7 @@ const tagsData = [
 ];
 
 const toolsData = [
-  // AI 聊天机器人 (8个)
+  // AI 聊天机器人 (9个)
   { id: 'tool_chatgpt', slug: 'chatgpt', domain: 'chat.openai.com', websiteUrl: 'https://chat.openai.com', logoUrl: 'https://chat.openai.com/favicon.ico', nameEn: 'ChatGPT', descriptionEn: "OpenAI's advanced conversational AI assistant powered by GPT-4. Capable of natural conversations, code generation, creative writing, and complex reasoning.", nameZh: 'ChatGPT', descriptionZh: 'OpenAI推出的先进对话式AI助手，由GPT-4驱动。能够进行自然对话、代码生成、创意写作和复杂推理。', status: 'published' },
   { id: 'tool_claude', slug: 'claude', domain: 'claude.ai', websiteUrl: 'https://claude.ai', logoUrl: 'https://claude.ai/favicon.ico', nameEn: 'Claude', descriptionEn: "Anthropic's helpful, harmless, and honest AI assistant. Known for nuanced understanding, long context windows, and thoughtful responses.", nameZh: 'Claude', descriptionZh: 'Anthropic推出的有用、无害、诚实的AI助手。以细腻的理解、长上下文窗口和深思熟虑的回复著称。', status: 'published' },
   { id: 'tool_gemini', slug: 'gemini', domain: 'gemini.google.com', websiteUrl: 'https://gemini.google.com', logoUrl: 'https://gemini.google.com/favicon.ico', nameEn: 'Google Gemini', descriptionEn: "Google's multimodal AI assistant that can understand text, images, audio, and video. Integrated with Google services.", nameZh: 'Google Gemini', descriptionZh: 'Google的多模态AI助手，能够理解文本、图像、音频和视频。与Google服务深度集成。', status: 'published' },
@@ -85,6 +85,7 @@ const toolsData = [
   { id: 'tool_character', slug: 'character-ai', domain: 'character.ai', websiteUrl: 'https://character.ai', logoUrl: 'https://character.ai/favicon.ico', nameEn: 'Character.AI', descriptionEn: 'Create and chat with AI characters. Popular for roleplay, creative storytelling, and entertainment purposes.', nameZh: 'Character.AI', descriptionZh: '创建AI角色并与之聊天。在角色扮演、创意故事讲述和娱乐方面广受欢迎。', status: 'published' },
   { id: 'tool_coze', slug: 'coze', domain: 'coze.com', websiteUrl: 'https://coze.com', logoUrl: 'https://coze.com/favicon.ico', nameEn: 'Coze', descriptionEn: "ByteDance's AI chatbot platform for creating custom AI bots with plugins, workflows, and knowledge bases.", nameZh: 'Coze', descriptionZh: '字节跳动的AI聊天机器人平台，可创建带插件、工作流和知识库的自定义AI机器人。', status: 'published' },
   { id: 'tool_pi', slug: 'pi-ai', domain: 'pi.ai', websiteUrl: 'https://pi.ai', logoUrl: 'https://pi.ai/favicon.ico', nameEn: 'Pi', descriptionEn: 'Personal AI assistant by Inflection AI, designed for supportive conversations and emotional intelligence.', nameZh: 'Pi', descriptionZh: 'Inflection AI的个人AI助手，专为支持性对话和情商设计。', status: 'published' },
+  { id: 'tool_taskade', slug: 'taskade', domain: 'taskade.com', websiteUrl: 'https://www.taskade.com', logoUrl: 'https://www.taskade.com/favicon.ico', nameEn: 'Taskade', descriptionEn: 'Taskade Genesis turns one prompt into a working hosted app—a CRM, client portal, invoice tracker, inventory board, or booking page—and you can clone a ready app from the App Factory and change it. Taskade EVE is the workspace agent that remembers the work, asks when it needs a fact, and runs the next step; automations connect the tools you already use. Publish apps, use custom domains, and let clients sign in.', nameZh: 'Taskade', descriptionZh: 'Taskade Genesis 通过一句提示生成可运行的托管应用——CRM、客户门户、发票跟踪、库存看板或预约页面；可从应用工厂克隆模板并继续修改。Taskade EVE 是工作区智能体，记住工作上下文、在需要时追问并执行下一步，自动化串联常用工具；可发布应用、绑定自有域名并让客户登录。', status: 'published' },
 
   // AI 写作 (7个)
   { id: 'tool_jasper', slug: 'jasper', domain: 'jasper.ai', websiteUrl: 'https://jasper.ai', logoUrl: 'https://jasper.ai/favicon.ico', nameEn: 'Jasper', descriptionEn: 'AI content creation platform for marketing teams. Generate blog posts, ads, emails, and social media content at scale.', nameZh: 'Jasper', descriptionZh: '面向营销团队的AI内容创作平台。大规模生成博客文章、广告、邮件和社交媒体内容。', status: 'published' },
@@ -157,6 +158,9 @@ const toolCategoryData = [
   { toolId: 'tool_character', categoryId: 'cat_chatbot' },
   { toolId: 'tool_coze', categoryId: 'cat_chatbot' },
   { toolId: 'tool_pi', categoryId: 'cat_chatbot' },
+  { toolId: 'tool_taskade', categoryId: 'cat_chatbot' },
+  { toolId: 'tool_taskade', categoryId: 'cat_productivity' },
+  { toolId: 'tool_taskade', categoryId: 'cat_business' },
   // 写作
   { toolId: 'tool_jasper', categoryId: 'cat_writing' },
   { toolId: 'tool_jasper', categoryId: 'cat_business' },
@@ -267,6 +271,14 @@ const toolTagData = [
   { toolId: 'tool_pi', tagId: 'tag_llm' },
   { toolId: 'tool_pi', tagId: 'tag_beginner' },
   { toolId: 'tool_pi', tagId: 'tag_mobile' },
+  // Taskade
+  { toolId: 'tool_taskade', tagId: 'tag_freemium' },
+  { toolId: 'tool_taskade', tagId: 'tag_llm' },
+  { toolId: 'tool_taskade', tagId: 'tag_api' },
+  { toolId: 'tool_taskade', tagId: 'tag_collaborative' },
+  { toolId: 'tool_taskade', tagId: 'tag_beginner' },
+  { toolId: 'tool_taskade', tagId: 'tag_marketer' },
+  { toolId: 'tool_taskade', tagId: 'tag_enterprise' },
   // Jasper
   { toolId: 'tool_jasper', tagId: 'tag_paid' },
   { toolId: 'tool_jasper', tagId: 'tag_gpt' },
@@ -517,7 +529,7 @@ async function seedTools() {
     console.log("✅ 标签数据导入完成\n");
 
     // 3. 导入工具（pricing 从定价标签推导，featured 从"编辑推荐"标签推导）
-    console.log("🔧 导入工具数据 (50 个)...");
+    console.log("🔧 导入工具数据 (51 个)...");
     const pricingTagMap: Record<string, string> = {
       tag_free: "free",
       tag_freemium: "freemium",
